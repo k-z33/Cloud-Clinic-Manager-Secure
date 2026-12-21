@@ -20,9 +20,9 @@ Recording: **⌘ + Shift + 5** (screen recording) · Screenshot: **⌘ + Shift +
 | 0:00 | Terminal: `npm test` (or `npm run test:functions && npm run test:ui`) | "Every security claim is backed by automated tests." |
 | 0:25 | Terminal 2: `npm run verify` | "Black-box checks: anonymous reads are 403, wrong logins are indistinguishable, the 6th attempt is locked out." |
 | 0:55 | Browser `http://localhost:5000`: log in to **Demo Heart Clinic** → PIN screen | "Clinic password gets a device session only — no patient data yet." |
-| 1:15 | Enter reception PIN `222237` → Queue/Book; open a patient | "Reception sees a masked CNIC and cannot edit clinical fields." |
-| 1:45 | Log out → doctor PIN `333346`; record services | "Doctor writes only recorded services; a billing mismatch raises an alert." |
-| 2:10 | Log out → owner PIN `111115` → **Audit** tab | "Every view and change is in an append-only trail." |
+| 1:15 | Enter reception PIN `205837` → Queue/Book; open a patient | "Reception sees a masked CNIC and cannot edit clinical fields." |
+| 1:45 | Log out → doctor PIN `731946`; record services | "Doctor writes only recorded services; a billing mismatch raises an alert." |
+| 2:10 | Log out → owner PIN `482915` → **Audit** tab | "Every view and change is in an append-only trail." |
 | 2:35 | Emulator UI `http://localhost:4000` → Firestore → show `clinicsPrivate` has only hashes | "No PINs or passwords in clear text, anywhere." |
 | 2:50 | Second window: **Second Demo Clinic** can't see Clinic A | "Tenant isolation is enforced by Firestore rules, not by the UI." |
 

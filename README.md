@@ -10,7 +10,7 @@
 ![Data](https://img.shields.io/badge/Data-100%25%20Synthetic-F59E0B?style=for-the-badge)
 
 * **Author:** Dr. Kainat Zahra Khalil, BDS · EduQual Level 6 Diploma in AI Operations (Al Nafi — Enterprise Cyber Defense track)
-* **Repository:** [github.com/k-z33/clinic-manager-secure](https://github.com/k-z33/clinic-manager-secure)
+* **Repository:** [github.com/k-z33/Cloud-Clinic-Manager-Secure](https://github.com/k-z33/Cloud-Clinic-Manager-Secure)
 * **Built:** December 2026 · **Status:** Complete for portfolio use (limitations documented, not hidden)
 
 ---
@@ -118,7 +118,7 @@ npm test               # backend + UI + Firestore-rules tests
 
 | Clinic | Password | Owner PIN | Doctor PIN | Reception PIN |
 | :--- | :--- | :--- | :--- | :--- |
-| `Demo Heart Clinic` | `Demo#Clinic-2026` | `111115` | `333346` | `222237` |
+| `Demo Heart Clinic` | `Demo#Clinic-2026` | `482915` | `731946` | `205837` |
 | `Second Demo Clinic` | `Other#Clinic-2026` | `135790` | `246801` | `357913` |
 
 Use two browser windows (one per clinic) to demonstrate tenant isolation.
