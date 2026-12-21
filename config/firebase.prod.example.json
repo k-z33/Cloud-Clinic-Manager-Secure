@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to config/firebase.prod.json (gitignored), paste your Firebase Web App config, then run: npm run mode:prod",
+  "region": "asia-south1",
+  "firebase": {
+    "apiKey": "YOUR_WEB_API_KEY",
+    "authDomain": "YOUR_PROJECT.firebaseapp.com",
+    "projectId": "YOUR_PROJECT",
+    "appId": "YOUR_APP_ID"
+  }
+}

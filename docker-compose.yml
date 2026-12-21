@@ -1,0 +1,24 @@
+# docker compose up emulators          -> Firebase emulators (published on 127.0.0.1 only)
+# docker compose exec emulators npm --prefix functions run seed
+# docker compose up web                -> hardened nginx serving www/ on http://127.0.0.1:8081
+services:
+  emulators:
+    build: { context: ., dockerfile: Dockerfile.emulators }
+    working_dir: /app
+    volumes: [".:/app"]
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:5000:5000"
+      - "127.0.0.1:5001:5001"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9099:9099"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+  web:
+    build: { context: ., dockerfile: Dockerfile }
+    ports: ["127.0.0.1:8081:8080"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    restart: unless-stopped

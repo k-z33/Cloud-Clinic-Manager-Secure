@@ -1,0 +1,16 @@
+{
+  "name": "clinic-manager-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server-side authentication, PIN verification and audit logging for Clinic Manager Secure",
+  "main": "index.js",
+  "engines": { "node": "20" },
+  "scripts": {
+    "test": "node --test",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  }
+}

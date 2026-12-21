@@ -1,0 +1,42 @@
+{
+  "name": "clinic-manager-secure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure cloud-based healthcare application deployment: multi-tenant clinic manager (PWA + Android + iOS) on Firebase with server-side auth, RBAC rules, audit logging and a local emulator demo.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "postinstall": "node scripts/vendor-firebase.js",
+    "setup": "bash scripts/setup.sh",
+    "demo": "bash scripts/start_demo.sh",
+    "emulators": "firebase emulators:start --project demo-clinic-manager",
+    "seed": "npm --prefix functions run seed",
+    "verify": "bash scripts/verify_deployment.sh",
+    "test": "npm run test:functions && npm run test:ui && npm run test:rules",
+    "test:functions": "npm --prefix functions test",
+    "test:ui": "node --test tests/ui_smoke.test.js",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-clinic-manager \"node --test tests/rules.test.js\"",
+    "mode:dev": "node scripts/set-mode.js emulator",
+    "mode:prod": "node scripts/set-mode.js production",
+    "check:env": "node scripts/check-env-clean.js",
+    "mobile:setup": "bash scripts/setup_mobile.sh",
+    "mobile:sync": "npx cap sync",
+    "android": "bash scripts/android_reverse.sh && npx cap run android",
+    "ios": "npx cap run ios",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --config firebase.prod.json",
+    "deploy:functions": "firebase deploy --only functions --config firebase.prod.json",
+    "deploy:hosting": "firebase deploy --only hosting --config firebase.prod.json"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "firebase": "^10.14.1",
+    "firebase-tools": "^13.35.1",
+    "jsdom": "^25.0.1"
+  }
+}
